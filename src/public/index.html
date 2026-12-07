@@ -11,27 +11,29 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { 
       font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #e6f0ed 0%, #cbdad6 100%);
+      background: #eef2f1;
       min-height: 100vh;
-      padding: 20px;
-      color: #22303f;
+      padding: 16px;
+      color: #1e293b;
     }
     .container {
-      max-width: 1000px;
+      max-width: 1480px;
       margin: 0 auto;
       background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      border: 1px solid #d5e0dd;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       overflow: hidden;
     }
     .header {
-      background: linear-gradient(135deg, #2d665b 0%, #3b8476 100%);
-      padding: 40px 24px;
+      background: #235349;
+      padding: 18px 28px;
       text-align: center;
       color: white;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .header h1 { font-size: 28px; margin-bottom: 8px; }
-    .header p { font-size: 14px; opacity: 0.9; }
+    .header h1 { font-size: 20px; font-weight: 600; margin-bottom: 2px; }
+    .header p { font-size: 13px; opacity: 0.85; }
 
     .tabs {
       display: flex;
@@ -326,47 +328,45 @@
     /* Menu Lateral / Sidebar */
     .content-wrapper {
       display: flex;
-      min-height: 600px;
+      min-height: 640px;
     }
     .app-sidebar {
-      width: 140px;
+      width: 232px;
       flex-shrink: 0;
       background: #f8fafc;
-      border-right: 2px solid #e8ecf1;
-      padding: 24px 8px;
+      border-right: 1px solid #e2e8f0;
+      padding: 20px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 4px;
     }
     .sidebar-menu-btn {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      justify-content: flex-start;
+      gap: 10px;
       width: 100%;
-      padding: 16px 8px;
+      padding: 10px 12px;
       border: none;
       border-radius: 8px;
       background: transparent;
-      font-size: 12px;
-      font-weight: 700;
-      color: #6b7e99;
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
       cursor: pointer;
-      text-align: center;
-      transition: all 0.2s ease;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
       line-height: 1.3;
-    }
-    .sidebar-menu-btn span {
-      font-size: 20px;
     }
     .sidebar-menu-btn:hover {
       background: #f1f5f9;
-      color: #3b8476;
+      color: #1e293b;
     }
     .sidebar-menu-btn.active {
       background: #e6f0ed;
-      color: #2d665b;
+      color: #1f4d43;
+      font-weight: 600;
     }
     .app-content {
       flex: 1;
@@ -387,53 +387,147 @@
       border-color: #3b8476; background: #f0f7f5; color: #3b8476;
     }
     
-    .history-table-container { width: 100%; overflow-x: auto; margin-top: 16px; border: 1.5px solid #ccd7e0; border-radius: 12px; }
+    .history-table-container { width: 100%; overflow-x: auto; margin-top: 16px; border: 1px solid #e2e8f0; border-radius: 10px; background: white; }
     .history-table { width: 100%; border-collapse: collapse; text-align: left; background: white; }
-    .history-table th { background: #f8fafc; padding: 14px 16px; font-weight: 600; color: #22303f; border-bottom: 1.5px solid #ccd7e0; }
-    .history-table td { padding: 14px 16px; border-bottom: 1px solid #eceff1; font-size: 14px; color: #22303f; }
+    .history-table th { background: #f8fafc; padding: 11px 12px; font-size: 12px; font-weight: 600; color: #475569; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    .history-table td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #1e293b; vertical-align: middle; font-variant-numeric: tabular-nums; }
     .history-table tr:last-child td { border-bottom: none; }
     .history-table tr:hover td { background: #f8fafc; }
 
+    .cell-nowrap { white-space: nowrap; }
+    .cell-truncate-ref { max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell-truncate-proc { max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell-date { display: flex; flex-direction: column; gap: 1px; white-space: nowrap; line-height: 1.35; }
+    .cell-date-day { font-weight: 500; color: #1e293b; font-size: 13px; }
+    .cell-date-time { font-size: 11px; color: #64748b; }
+
     .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase;
+      display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;
     }
-    .badge.success { background: #e8f5e9; color: #2e7d32; }
-    .badge.error { background: #ffebee; color: #c62828; }
+    .badge.success { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 
     .btn-view-history {
-      background: #f1f5f9; color: #3b8476; border: 1px solid #3b8476;
-      padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+      background: #ffffff; color: #334155; border: 1px solid #cbd5e1;
+      padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap;
     }
-    .btn-view-history:hover { background: #3b8476; color: white; }
+    .btn-view-history:hover { background: #2d665b; color: white; border-color: #2d665b; }
 
     /* Estilos das Ações na Gestão de Processos */
-    .btn-action-update {
-      background: #e0f2fe; color: #0369a1; border: 1px solid #0284c7;
-      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    .btn-action-update,
+    .btn-action-attach,
+    .btn-action-follow,
+    .btn-action-expenses,
+    .btn-action-delete {
+      position: relative;
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .btn-action-update:hover { background: #0284c7; color: white; }
+    .btn-action-update:hover { background: #f0f9ff; color: #0369a1; border-color: #7dd3fc; }
+    .btn-action-attach:hover { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .btn-action-follow:hover { background: #f5f3ff; color: #6d28d9; border-color: #c4b5fd; }
+    .btn-action-expenses:hover { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .btn-action-delete { color: #b91c1c; border-color: #fecaca; }
+    .btn-action-delete:hover { background: #dc2626; color: white; border-color: #dc2626; }
 
-    .btn-action-attach {
-      background: #fef3c7; color: #b45309; border: 1px solid #d97706;
-      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    .action-badge-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #2d665b;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 16px;
+      text-align: center;
+      border: 1.5px solid #ffffff;
+      pointer-events: none;
     }
-    .btn-action-attach:hover { background: #d97706; color: white; }
 
-    .btn-action-follow {
-      background: #faf5ff; color: #6b21a8; border: 1px solid #8b5cf6;
-      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    #action-tooltip {
+      position: fixed;
+      z-index: 99999;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
-    .btn-action-follow:hover { background: #8b5cf6; color: white; }
+    #action-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    #action-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 5px;
+      border-style: solid;
+      border-color: #0f172a transparent transparent transparent;
+    }
 
-    .btn-action-expenses {
-      background: #ecfdf5; color: #047857; border: 1px solid #10b981;
-      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    .btn-view-history {
+      display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn-action-expenses:hover { background: #10b981; color: white; }
-    
+
+    .icon-svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .btn-inline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-menu-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
     .btn-action-group {
-      display: flex; gap: 6px; justify-content: center; align-items: center;
-      flex-wrap: wrap;
+      display: inline-flex; gap: 10px; justify-content: flex-end; align-items: center;
+      flex-wrap: nowrap; white-space: nowrap; padding-right: 4px;
     }
 
     /* Estilos Premium de Login */
@@ -701,8 +795,10 @@
   <div id="login-wrapper">
     <div class="login-card">
       <div class="login-header">
-        <h2 style="font-size: 26px; color: #55ffd2; font-weight: 800; margin-bottom: 5px;">GREEN SHIPPING</h2>
-        <p style="color: #9cdac8; font-size: 13px;">Painel de Integração API Dati</p>
+        <div style="display: inline-flex; align-items: center; justify-content: center; background: #ffffff; padding: 12px 22px; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);">
+          <img src="assets/logo-green-shipping.png" alt="Green Shipping Logistics" style="height: 46px; width: auto; display: block;">
+        </div>
+        <p style="color: #9cdac8; font-size: 13px; margin: 0;">Painel de Integração API Dati</p>
       </div>
       
       <!-- View 1: Login -->
@@ -716,7 +812,7 @@
             <label>Senha de Acesso</label>
             <div style="position: relative; width: 100%;">
               <input type="password" id="login-senha" placeholder="Sua senha" required style="padding-right: 40px; width: 100%; box-sizing: border-box;">
-              <span onclick="togglePasswordVisibility('login-senha', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #9cdac8; font-size: 16px; user-select: none;">👁️</span>
+              <span onclick="togglePasswordVisibility('login-senha', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #9cdac8; display: inline-flex; align-items: center; user-select: none;" title="Mostrar/ocultar senha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
             </div>
           </div>
           <div class="auth-actions">
@@ -756,7 +852,7 @@
             <label>Nova Senha</label>
             <div style="position: relative; width: 100%;">
               <input type="password" id="reset-senha" placeholder="Nova senha (6 a 15 caracteres)" required style="padding-right: 40px; width: 100%; box-sizing: border-box;">
-              <span onclick="togglePasswordVisibility('reset-senha', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #9cdac8; font-size: 16px; user-select: none;">👁️</span>
+              <span onclick="togglePasswordVisibility('reset-senha', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #9cdac8; display: inline-flex; align-items: center; user-select: none;" title="Mostrar/ocultar senha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
             </div>
           </div>
           <div id="reset-error" class="auth-error"></div>
@@ -783,32 +879,46 @@
 
   <div class="container">
     <div class="header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <div class="header-left" style="text-align: left;">
-        <h1>🚢 ✈️ Integração Dati</h1>
-        <p>Envie dados de embarque para a API do cliente</p>
+      <div class="header-left" style="text-align: left; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+        <div style="background: #ffffff; padding: 8px 14px; border-radius: 10px; display: inline-flex; align-items: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);">
+          <img src="assets/logo-green-shipping.png" alt="Green Shipping Logistics" style="height: 36px; width: auto; display: block;">
+        </div>
+        <div style="border-left: 1px solid rgba(255, 255, 255, 0.25); padding-left: 18px;">
+          <h1 style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; font-size: 24px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path><path d="M12 10v4"></path><path d="M12 2v3"></path></svg>
+            Integração Dati
+          </h1>
+          <p style="margin: 0;">Envie dados de embarque para a API do cliente</p>
+        </div>
       </div>
-      <div class="header-right" id="header-user-info" style="display: none; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.15); padding: 8px 16px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.25);">
-        <span class="header-username" id="header-username-display" style="font-size: 13px; font-weight: 600; color: white;"></span>
-        <button class="header-logout-btn" onclick="logoutUser()" title="Sair do Painel" style="background: transparent; border: none; cursor: pointer; font-size: 18px; color: #fca5a5; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 50%; width: auto; min-width: auto; transition: all 0.2s; box-shadow: none;">🚪</button>
+      <div class="header-right" id="header-user-info" style="display: none; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.14); padding: 8px 16px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.22);">
+        <span class="header-username" id="header-username-display" style="font-size: 13px; font-weight: 600; color: white; display: inline-flex; align-items: center; gap: 6px;"></span>
+        <button class="header-logout-btn" onclick="logoutUser()" title="Sair do Painel" style="background: transparent; border: none; cursor: pointer; color: #fecaca; display: inline-flex; align-items: center; justify-content: center; padding: 4px; border-radius: 6px; width: auto; min-width: auto; transition: color 0.2s; box-shadow: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
       </div>
     </div>
 
     <div class="content-wrapper">
       <aside class="app-sidebar">
         <button class="sidebar-menu-btn active" id="btn-cadastro-menu" onclick="switchMainMenu('cadastro')">
-          <span>📝</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
           Formulários de Cadastro
         </button>
         <button class="sidebar-menu-btn" id="btn-historico-menu" onclick="switchMainMenu('historico')">
-          <span>🕒</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           Histórico de Processos
         </button>
         <button class="sidebar-menu-btn" id="btn-processos-menu" onclick="switchMainMenu('processos')">
-          <span>⚙️</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
           Gestão de Processos
         </button>
+        <button class="sidebar-menu-btn" id="btn-lixeira-menu" onclick="switchMainMenu('lixeira')" style="display: none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+          Lixeira
+        </button>
         <button class="sidebar-menu-btn" id="btn-admin-menu" onclick="switchMainMenu('admin')" style="display: none;">
-          <span>👥</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           Usuários
         </button>
       </aside>
@@ -818,8 +928,14 @@
         <!-- Container dos Formulários de Cadastro -->
         <div id="cadastro-container">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="maritimo">🚢 Marítimo</button>
-        <button class="tab-btn" data-tab="aereo">✈️ Aéreo</button>
+        <button class="tab-btn active" data-tab="maritimo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path></svg>
+          Marítimo
+        </button>
+        <button class="tab-btn" data-tab="aereo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+          Aéreo
+        </button>
       </div>
 
     <div id="maritimo" class="tab-content active">
@@ -850,7 +966,7 @@
             <label for="origem-search">Origem *</label>
             <div class="input-group">
               <input type="text" id="origem-search" class="autocomplete-input" placeholder="Digite o nome do porto" autocomplete="off" required />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="origem-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -860,7 +976,7 @@
             <label for="destino-search">Destino *</label>
             <div class="input-group">
               <input type="text" id="destino-search" class="autocomplete-input" placeholder="Digite o nome do porto" autocomplete="off" required />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="destino-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -874,7 +990,7 @@
             <label for="navio-search">Navio</label>
             <div class="input-group">
               <input type="text" id="navio-search" class="autocomplete-input" placeholder="Digite o nome do navio" autocomplete="off" />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="navio-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -888,7 +1004,7 @@
             <label for="companhia-search">Companhia Transporte</label>
             <div class="input-group">
               <input type="text" id="companhia-search" class="autocomplete-input" placeholder="Digite o nome da companhia" autocomplete="off" />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="companhia-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -898,7 +1014,7 @@
             <label for="armazem-search">Armazém</label>
             <div class="input-group">
               <input type="text" id="armazem-search" class="autocomplete-input" placeholder="Digite o nome do armazém" autocomplete="off" />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="armazem-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -1001,7 +1117,10 @@
         <div class="btn-group">
           <button type="reset" class="btn-reset" onclick="limparFormularioMaritimo()">Limpar</button>
 
-          <button type="submit" class="btn-submit">📤 Enviar PUT Marítimo</button>
+          <button type="submit" class="btn-submit btn-inline-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Enviar PUT Marítimo
+          </button>
         </div>
 
         <div class="loading" id="maritimo-loading">
@@ -1051,7 +1170,7 @@
             <label for="origem-aereo-search">Origem (Aeroporto) *</label>
             <div class="input-group">
               <input type="text" id="origem-aereo-search" class="autocomplete-input" placeholder="Digite o nome do aeroporto" autocomplete="off" required />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="origem-aereo-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -1061,7 +1180,7 @@
             <label for="destino-aereo-search">Destino (Aeroporto) *</label>
             <div class="input-group">
               <input type="text" id="destino-aereo-search" class="autocomplete-input" placeholder="Digite o nome do aeroporto" autocomplete="off" required />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="destino-aereo-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -1075,7 +1194,7 @@
             <label for="companhia-aereo-search">Companhia Aérea (ID)</label>
             <div class="input-group">
               <input type="text" id="companhia-aereo-search" class="autocomplete-input" placeholder="Digite o nome da companhia" autocomplete="off" />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="companhia-aereo-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -1085,7 +1204,7 @@
             <label for="armazem-aereo-search">Armazém</label>
             <div class="input-group">
               <input type="text" id="armazem-aereo-search" class="autocomplete-input" placeholder="Digite o nome do armazém" autocomplete="off" />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="armazem-aereo-list"></div>
             </div>
             <span class="hint">Comece a digitar para ver sugestões</span>
@@ -1192,7 +1311,10 @@
         <div class="btn-group">
           <button type="reset" class="btn-reset" onclick="limparFormularioAereo()">Limpar</button>
 
-          <button type="submit" class="btn-submit">📤 Enviar PUT Aéreo</button>
+          <button type="submit" class="btn-submit btn-inline-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Enviar PUT Aéreo
+          </button>
         </div>
 
         <div class="loading" id="aereo-loading">
@@ -1211,8 +1333,14 @@
         <div style="display: grid; gap: 8px;">
           <span style="font-weight: 600; font-size: 14px; color: #22303f;">Tipo de Transporte</span>
           <div class="history-type-toggle" style="display: flex; gap: 8px;">
-            <button type="button" class="type-toggle-btn active" id="toggle-tipo-maritimo" onclick="setHistoryType('maritimo')">🚢 Marítimo</button>
-            <button type="button" class="type-toggle-btn" id="toggle-tipo-aereo" onclick="setHistoryType('aereo')">✈️ Aéreo</button>
+            <button type="button" class="type-toggle-btn btn-inline-icon active" id="toggle-tipo-maritimo" onclick="setHistoryType('maritimo')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path></svg>
+              Marítimo
+            </button>
+            <button type="button" class="type-toggle-btn btn-inline-icon" id="toggle-tipo-aereo" onclick="setHistoryType('aereo')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+              Aéreo
+            </button>
           </div>
         </div>
         <div style="display: grid; gap: 8px;">
@@ -1258,7 +1386,10 @@
 
       <div style="display: flex; justify-content: flex-end; gap: 12px; border-top: 1.5px solid #f1f5f9; padding-top: 16px;">
         <button type="button" class="btn-reset" onclick="limparFiltrosHistorico()" style="min-width: 100px; padding: 10px 16px; margin: 0;">Limpar</button>
-        <button type="button" class="btn-submit" onclick="buscarHistorico()" style="min-width: 120px; padding: 10px 16px; margin: 0;">🔍 Buscar</button>
+        <button type="button" class="btn-submit btn-inline-icon" onclick="buscarHistorico()" style="min-width: 120px; padding: 10px 16px; margin: 0;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Buscar
+        </button>
       </div>
     </div>
 
@@ -1289,7 +1420,10 @@
   <div id="processos-container" style="display: none; padding: 32px 24px;">
     <!-- Formulário de Cadastro Manual de Processo -->
     <div class="history-filters" style="margin-bottom: 24px;">
-      <div class="section-title" style="margin-top: 0;">➕ Cadastrar Processo Manualmente no Painel</div>
+      <div class="section-title" style="margin-top: 0; display: flex; align-items: center; gap: 8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        Cadastrar Processo Manualmente no Painel
+      </div>
       <form id="processo-manual-form" onsubmit="cadastrarProcessoManual(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) auto; gap: 16px; align-items: flex-end;">
         <label>
           Referência do Cliente *
@@ -1302,26 +1436,32 @@
         <label>
           Tipo de Transporte *
           <select id="manual-tipo" required style="width: 100%; padding: 10px; border: 1.5px solid #ccd7e0; border-radius: 8px; font-size: 14px; background: white;">
-            <option value="maritimo">🚢 Marítimo</option>
-            <option value="aereo">✈️ Aéreo</option>
+            <option value="maritimo">Marítimo</option>
+            <option value="aereo">Aéreo</option>
           </select>
         </label>
-        <button type="submit" class="btn-submit" style="height: 42px; margin-top: 0; min-width: 150px;">💾 Adicionar</button>
+        <button type="submit" class="btn-submit btn-inline-icon" style="height: 42px; margin-top: 0; min-width: 150px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          Adicionar
+        </button>
       </form>
     </div>
 
     <!-- Tabela de Processos com filtros e busca -->
     <div class="history-filters" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
       <div>
-        <div class="section-title" style="margin: 0;">📋 Painel de Gestão e Atualizações</div>
+        <div class="section-title" style="margin: 0; display: flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Painel de Gestão e Atualizações
+        </div>
         <p style="color: #64748b; font-size: 13px; margin-top: 4px;">Gerencie anexos, follow-ups, despesas e atualize os processos na Dati.</p>
       </div>
       <div style="display: flex; gap: 12px; align-items: center;">
         <input type="text" id="filtro-painel-busca" placeholder="Buscar por Ref ou Processo..." oninput="filtrarPainelProcessos()" style="padding: 10px 16px; border: 1.5px solid #ccd7e0; border-radius: 8px; font-size: 14px; width: 250px;" />
         <select id="filtro-painel-tipo" onchange="filtrarPainelProcessos()" style="padding: 10px 12px; border: 1.5px solid #ccd7e0; border-radius: 8px; font-size: 14px; background: white;">
           <option value="todos">Todos os Modais</option>
-          <option value="maritimo">🚢 Marítimo</option>
-          <option value="aereo">✈️ Aéreo</option>
+          <option value="maritimo">Marítimo</option>
+          <option value="aereo">Aéreo</option>
         </select>
       </div>
     </div>
@@ -1335,7 +1475,7 @@
             <th>Referência Cliente</th>
             <th>Número Processo</th>
             <th>Status</th>
-            <th style="text-align: center; width: 420px;">Ações de Gestão</th>
+            <th style="text-align: right;">Ações de Gestão</th>
           </tr>
         </thead>
         <tbody id="painel-processos-body">
@@ -1347,12 +1487,58 @@
     </div>
   </div> <!-- fim do processos-container -->
 
+  <!-- Container da Lixeira (Apenas Admin) -->
+  <div id="lixeira-container" style="display: none; padding: 32px 24px;">
+    <div class="history-filters" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <div class="section-title" style="margin: 0; display: flex; align-items: center; gap: 8px; color: #b91c1c;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          Lixeira de Processos Excluídos
+        </div>
+        <p style="color: #64748b; font-size: 13px; margin-top: 4px;">Consulte os processos excluídos do painel e as justificativas registradas.</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <input type="text" id="filtro-lixeira-busca" placeholder="Buscar por Ref, Processo ou Justificativa..." oninput="filtrarLixeiraProcessos()" style="padding: 10px 16px; border: 1.5px solid #ccd7e0; border-radius: 8px; font-size: 14px; width: 280px;" />
+        <select id="filtro-lixeira-tipo" onchange="filtrarLixeiraProcessos()" style="padding: 10px 12px; border: 1.5px solid #ccd7e0; border-radius: 8px; font-size: 14px; background: white;">
+          <option value="todos">Todos os Modais</option>
+          <option value="maritimo">Marítimo</option>
+          <option value="aereo">Aéreo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="history-table-container">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Data Exclusão</th>
+            <th>Tipo</th>
+            <th>Referência Cliente</th>
+            <th>Número Processo</th>
+            <th>Excluído Por</th>
+            <th>Justificativa</th>
+            <th style="text-align: right;">Ação</th>
+          </tr>
+        </thead>
+        <tbody id="lixeira-processos-body">
+          <tr>
+            <td colspan="7" style="text-align: center; color: #90a4ae; padding: 30px;">Carregando processos excluídos...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div> <!-- fim do lixeira-container -->
+
   <!-- Container de Administração (Usuários) -->
   <div id="admin-container" style="display: none; padding: 32px 24px;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
-      <h2 style="font-size: 24px; font-weight: 700; color: #1e293b; margin: 0;">👥 Cadastro & Gestão de Usuários</h2>
-      <button class="btn-primary" onclick="abrirModalUsuario()" style="display: flex; align-items: center; gap: 8px; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: none; background: #2d665b; color: white; cursor: pointer; height: 42px; width: auto; min-width: auto;">
-        <span>➕</span> Novo Usuário
+      <h2 style="font-size: 22px; font-weight: 700; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 10px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2d665b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Cadastro &amp; Gestão de Usuários
+      </h2>
+      <button class="btn-primary btn-inline-icon" onclick="abrirModalUsuario()" style="font-weight: 600; padding: 10px 16px; border-radius: 8px; border: none; background: #2d665b; color: white; cursor: pointer; height: 42px; width: auto; min-width: auto;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Novo Usuário
       </button>
     </div>
 
@@ -1383,7 +1569,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h2 id="modalTitulo">Destinos</h2>
-        <button class="modal-close" onclick="fecharDestinos()">✕</button>
+        <button class="modal-close" onclick="fecharDestinos()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <div id="destinosList" class="destinos-list"></div>
     </div>
@@ -1393,8 +1579,8 @@
   <div id="modalUsuario" class="modal">
     <div class="modal-content" style="max-width: 500px; padding: 24px; border-radius: 16px; background: white; border: none; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
       <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 16px;">
-        <h2 id="usuario-modal-titulo" style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0;">👤 Novo Usuário</h2>
-        <button class="modal-close" onclick="fecharModalUsuario()" style="background: transparent; border: none; font-size: 18px; cursor: pointer; color: #94a3b8;">✕</button>
+        <h2 id="usuario-modal-titulo" style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px;">Novo Usuário</h2>
+        <button class="modal-close" onclick="fecharModalUsuario()" aria-label="Fechar" style="background: transparent; border: none; cursor: pointer; color: #94a3b8;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       
       <form id="form-usuario" onsubmit="salvarUsuario(event)" style="display: flex; flex-direction: column; gap: 14px;">
@@ -1419,7 +1605,7 @@
           <label style="font-size: 12px; font-weight: 700; color: #475569;">Senha</label>
           <div style="position: relative; width: 100%;">
             <input type="password" id="usuario-senha" placeholder="Senha (6 a 15 caracteres)" style="padding: 10px 40px 10px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; width: 100%; box-sizing: border-box;">
-            <span onclick="togglePasswordVisibility('usuario-senha', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; font-size: 14px; user-select: none;">👁️</span>
+            <span onclick="togglePasswordVisibility('usuario-senha', this)" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; display: inline-flex; align-items: center; user-select: none;" title="Mostrar/ocultar senha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
           </div>
           <span id="senha-help-text" style="font-size: 10px; color: #64748b; font-style: italic; margin-top: 2px;">Para usuários existentes, deixe em branco para manter a senha atual.</span>
         </div>
@@ -1450,8 +1636,8 @@
   <div id="modalAnexos" class="modal">
     <div class="modal-content" style="max-width: 600px;">
       <div class="modal-header">
-        <h2>📁 Gerenciar Anexos - Ref: <span id="anexos-ref-title"></span></h2>
-        <button class="modal-close" onclick="fecharModalAnexos()">✕</button>
+        <h2 style="display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2d665b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg> Gerenciar Anexos - Ref: <span id="anexos-ref-title"></span></h2>
+        <button class="modal-close" onclick="fecharModalAnexos()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       
       <form id="form-upload-anexo" onsubmit="uploadAnexoProcesso(event)" style="display: grid; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid #e2e8f0;">
@@ -1491,7 +1677,7 @@
           </label>
         </div>
         <div style="display: flex; justify-content: flex-end;">
-          <button type="submit" id="btn-submit-anexo" class="btn-submit" style="margin-top: 0; min-width: 120px;">📤 Enviar</button>
+          <button type="submit" id="btn-submit-anexo" class="btn-submit btn-inline-icon" style="margin-top: 0; min-width: 120px;">Enviar</button>
         </div>
       </form>
 
@@ -1521,8 +1707,8 @@
   <div id="modalFollowUp" class="modal">
     <div class="modal-content" style="max-width: 550px;">
       <div class="modal-header">
-        <h2>💬 Registrar Follow Up - Ref: <span id="follow-ref-title"></span></h2>
-        <button class="modal-close" onclick="fecharModalFollowUp()">✕</button>
+        <h2 style="display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2d665b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Registrar Follow Up - Ref: <span id="follow-ref-title"></span></h2>
+        <button class="modal-close" onclick="fecharModalFollowUp()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       
       <form id="form-follow-up" onsubmit="enviarFollowUpProcesso(event)" style="display: grid; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid #e2e8f0;">
@@ -1533,7 +1719,7 @@
           <textarea id="follow-descricao" placeholder="Escreva a atualização do processo..." required style="width: 100%; height: 100px; padding: 12px; border: 1.5px solid #ccd7e0; border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;"></textarea>
         </label>
         <div style="display: flex; justify-content: flex-end;">
-          <button type="submit" id="btn-submit-follow" class="btn-submit" style="margin-top: 0; min-width: 120px;">💾 Registrar</button>
+          <button type="submit" id="btn-submit-follow" class="btn-submit btn-inline-icon" style="margin-top: 0; min-width: 120px;">Registrar</button>
         </div>
       </form>
 
@@ -1548,8 +1734,8 @@
   <div id="modalDespesas" class="modal">
     <div class="modal-content" style="max-width: 600px;">
       <div class="modal-header">
-        <h2>💰 Gerenciar Despesas - Ref: <span id="despesas-ref-title"></span></h2>
-        <button class="modal-close" onclick="fecharModalDespesas()">✕</button>
+        <h2 style="display: flex; align-items: center; gap: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2d665b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> Gerenciar Despesas - Ref: <span id="despesas-ref-title"></span></h2>
+        <button class="modal-close" onclick="fecharModalDespesas()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       
       <form id="form-despesas" onsubmit="enviarDespesaProcesso(event)" style="display: grid; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid #e2e8f0;">
@@ -1581,7 +1767,7 @@
         </div>
         
         <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
-          <button type="submit" id="btn-submit-despesa" class="btn-submit" style="margin-top: 0; min-width: 120px;">💰 Cadastrar</button>
+          <button type="submit" id="btn-submit-despesa" class="btn-submit btn-inline-icon" style="margin-top: 0; min-width: 120px;">Cadastrar</button>
         </div>
       </form>
 
@@ -1607,17 +1793,59 @@
     </div>
   </div>
 
+  <!-- Modal Confirmar Exclusão de Processo (Admin) -->
+  <div id="modalExcluirProcesso" class="modal">
+    <div class="modal-content" style="max-width: 520px; padding: 24px;">
+      <div class="modal-header" style="border-bottom: 1.5px solid #fee2e2; padding-bottom: 12px; margin-bottom: 16px;">
+        <h2 style="display: flex; align-items: center; gap: 8px; color: #b91c1c; font-size: 18px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Confirmar Exclusão de Processo
+        </h2>
+        <button class="modal-close" onclick="fecharModalExcluirProcesso()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+
+      <form id="form-excluir-processo" onsubmit="confirmarExclusaoProcesso(event)" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="excluir-processo-id" />
+
+        <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 14px; font-size: 13px; color: #7f1d1d; line-height: 1.5;">
+          <p style="margin: 0 0 8px 0; font-weight: 600;">Tem certeza que deseja excluir este processo do painel?</p>
+          <p style="margin: 0;">Ele será movido para a <strong>Lixeira</strong> e ficará registrado com a sua justificativa.</p>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fca5a5; display: grid; gap: 4px; color: #450a0a;">
+            <span><strong>Referência:</strong> <span id="excluir-processo-ref">-</span></span>
+            <span><strong>Número do Processo:</strong> <span id="excluir-processo-num">-</span></span>
+            <span><strong>Modal:</strong> <span id="excluir-processo-tipo">-</span></span>
+          </div>
+        </div>
+
+        <label style="font-size: 13px; font-weight: 600; color: #334155;">
+          Justificativa da Exclusão *
+          <textarea id="excluir-justificativa" required rows="3" placeholder="Informe o motivo da exclusão deste processo..." style="width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-family: inherit; resize: vertical;"></textarea>
+        </label>
+
+        <div id="excluir-processo-erro" style="display: none; padding: 10px; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 600;"></div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+          <button type="button" onclick="fecharModalExcluirProcesso()" style="padding: 9px 16px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: white; color: #475569; font-size: 13px; font-weight: 600; cursor: pointer;">Cancelar</button>
+          <button type="submit" id="btn-confirmar-exclusao" class="btn-inline-icon" style="padding: 9px 16px; border-radius: 8px; border: none; background: #dc2626; color: white; font-size: 13px; font-weight: 600; cursor: pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Confirmar Exclusão
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modalJson" class="modal">
     <div class="modal-content" style="max-width: 700px;">
       <div class="modal-header">
         <h2>Visualização do Comando cURL Marítimo</h2>
-        <button class="modal-close" onclick="fecharModalJson()">✕</button>
+        <button class="modal-close" onclick="fecharModalJson()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <p style="margin-bottom: 16px; font-size: 14px; color: #64748b;">Esse é o comando cURL completo (com link e token) para simular a requisição PUT:</p>
       <pre id="jsonPreviewArea" style="background: #f8fafc; border: 1.5px solid #ccd7e0; padding: 16px; border-radius: 8px; overflow-x: auto; max-height: 50vh; font-family: monospace; font-size: 13px; text-align: left;"></pre>
       <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
-        <button type="button" class="btn-submit" onclick="copiarCurlMaritimo()" style="background: #64748b; color: white; min-width: 130px;">📋 Copiar cURL</button>
-        <button type="button" class="btn-submit" onclick="enviarPutMaritimoConfirmado()" style="min-width: 150px;">📤 Confirmar Envio</button>
+        <button type="button" class="btn-submit btn-inline-icon" onclick="copiarCurlMaritimo()" style="background: #64748b; color: white; min-width: 130px;">Copiar cURL</button>
+        <button type="button" class="btn-submit btn-inline-icon" onclick="enviarPutMaritimoConfirmado()" style="min-width: 150px;">Confirmar Envio</button>
       </div>
     </div>
   </div>
@@ -1626,13 +1854,13 @@
     <div class="modal-content" style="max-width: 700px;">
       <div class="modal-header">
         <h2>Visualização do Comando cURL Aéreo</h2>
-        <button class="modal-close" onclick="fecharModalJsonAereo()">✕</button>
+        <button class="modal-close" onclick="fecharModalJsonAereo()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <p style="margin-bottom: 16px; font-size: 14px; color: #64748b;">Esse é o comando cURL completo (com link e token) para simular a requisição PUT:</p>
       <pre id="jsonPreviewAreaAereo" style="background: #f8fafc; border: 1.5px solid #ccd7e0; padding: 16px; border-radius: 8px; overflow-x: auto; max-height: 50vh; font-family: monospace; font-size: 13px; text-align: left;"></pre>
       <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
-        <button type="button" class="btn-submit" onclick="copiarCurlAereo()" style="background: #64748b; color: white; min-width: 130px;">📋 Copiar cURL</button>
-        <button type="button" class="btn-submit" onclick="enviarPutAereoConfirmado()" style="min-width: 150px;">📤 Confirmar Envio</button>
+        <button type="button" class="btn-submit btn-inline-icon" onclick="copiarCurlAereo()" style="background: #64748b; color: white; min-width: 130px;">Copiar cURL</button>
+        <button type="button" class="btn-submit btn-inline-icon" onclick="enviarPutAereoConfirmado()" style="min-width: 150px;">Confirmar Envio</button>
       </div>
     </div>
   </div>
@@ -1641,7 +1869,7 @@
     <div class="modal-content" style="max-width: 900px; width: 95%;">
       <div class="modal-header">
         <h2 id="detalhes-titulo">Detalhes do Processo (Visualização)</h2>
-        <button class="modal-close" onclick="fecharDetalhesHistorico()">✕</button>
+        <button class="modal-close" onclick="fecharDetalhesHistorico()" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <div id="detalhes-form-content" style="max-height: 70vh; overflow-y: auto; text-align: left;">
         
@@ -1786,6 +2014,37 @@
   </div>
 
   <script>
+    function getIconSvg(name, size = 15) {
+      const icons = {
+        'ship': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path></svg>`,
+        'plane': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>`,
+        'refresh': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`,
+        'folder': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+        'message': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+        'dollar': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>`,
+        'trash': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+        'eye': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`,
+        'eye-off': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`,
+        'user': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
+        'clock': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+        'alert': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+        'rotate-ccw': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>`,
+        'x': `<svg class="icon-svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+      };
+      return icons[name] || '';
+    }
+
+    function isUserAdmin() {
+      try {
+        const userStr = localStorage.getItem('green_shipping_user');
+        if (!userStr) return false;
+        const user = JSON.parse(userStr);
+        return user && user.papelId === 1;
+      } catch (e) {
+        return false;
+      }
+    }
+
     // Classe PortoAutocomplete para gerenciar as sugestões e seleção em lista
     class PortoAutocomplete {
       constructor(inputId, listId, hiddenId, url) {
@@ -1986,7 +2245,7 @@
           Quantidade
           <input type="number" name="volume_quantidade[]" placeholder="Ex: 360" value="${quant}" />
         </label>
-        <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()" style="height: 45px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px;">✕</button>
+        <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()" style="height: 45px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px;" title="Remover">${getIconSvg('x', 14)}</button>
       `;
       container.appendChild(div);
     }
@@ -2007,7 +2266,7 @@
       div.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px dashed #ccd7e0; padding-bottom: 8px;">
           <span style="font-weight: 600; color: #764ba2;">Container</span>
-          <button type="button" class="btn-remove-item" onclick="this.parentElement.parentElement.remove()">✕ Remover</button>
+          <button type="button" class="btn-remove-item btn-inline-icon" onclick="this.parentElement.parentElement.remove()">${getIconSvg('x', 13)} Remover</button>
         </div>
         <div class="row">
           <label>
@@ -2064,7 +2323,7 @@
           Quantidade
           <input type="number" name="emb_quantidade[]" placeholder="Ex: 5" value="${quant}" />
         </label>
-        <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()" style="height: 45px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px;">✕</button>
+        <button type="button" class="btn-remove-item" onclick="this.parentElement.remove()" style="height: 45px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px;" title="Remover">${getIconSvg('x', 14)}</button>
       `;
       container.appendChild(div);
     }
@@ -2078,14 +2337,14 @@
       div.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px dashed #ccd7e0; padding-bottom: 8px;">
           <span style="font-weight: 600; color: #667eea;">Trecho de Rota #${index + 1}</span>
-          <button type="button" class="btn-remove-item" onclick="this.parentElement.parentElement.remove()">✕ Remover</button>
+          <button type="button" class="btn-remove-item btn-inline-icon" onclick="this.parentElement.parentElement.remove()">${getIconSvg('x', 13)} Remover</button>
         </div>
         <div class="row">
           <div class="autocomplete-field">
             <label for="rota-origem-search-${index}">Origem *</label>
             <div class="input-group">
               <input type="text" id="rota-origem-search-${index}" class="autocomplete-input" placeholder="Porto de origem" autocomplete="off" value="${origemNome}" required />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="rota-origem-list-${index}"></div>
             </div>
             <input type="hidden" name="rota_origem[]" id="rota-origem-${index}" value="${origemId}" />
@@ -2094,7 +2353,7 @@
             <label for="rota-destino-search-${index}">Destino *</label>
             <div class="input-group">
               <input type="text" id="rota-destino-search-${index}" class="autocomplete-input" placeholder="Porto de destino" autocomplete="off" value="${destinoNome}" required />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="rota-destino-list-${index}"></div>
             </div>
             <input type="hidden" name="rota_destino[]" id="rota-destino-${index}" value="${destinoId}" />
@@ -2105,7 +2364,7 @@
             <label for="rota-navio-search-${index}">Navio</label>
             <div class="input-group">
               <input type="text" id="rota-navio-search-${index}" class="autocomplete-input" placeholder="Digite o nome do navio" autocomplete="off" value="${navioNome}" />
-              <button type="button" class="btn-select-list" title="Ver lista completa">📋</button>
+              <button type="button" class="btn-select-list" title="Ver lista completa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></button>
               <div class="autocomplete-list" id="rota-navio-list-${index}"></div>
             </div>
             <input type="hidden" name="rota_navio[]" id="rota-navio-${index}" value="${navioId}" />
@@ -3778,10 +4037,20 @@ const fallbackValoresPadrao = {
         const d = new Date(hasTimezone ? str : str.replace(' ', 'T') + 'Z');
         if (!isNaN(d.getTime())) {
           const pad = (n) => String(n).padStart(2, '0');
-          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+          return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
         }
       } catch (e) {}
       return dataStr;
+    }
+
+    function formatarDataCelulaHtml(dataStr) {
+      const formatted = formatarDataLocal(dataStr);
+      if (!formatted || formatted === '-') return '-';
+      const parts = formatted.split(' ');
+      if (parts.length === 2) {
+        return `<div class="cell-date"><span class="cell-date-day">${parts[0]}</span><span class="cell-date-time">${parts[1]}</span></div>`;
+      }
+      return `<span class="cell-nowrap">${formatted}</span>`;
     }
 
     // Interceptar requisições fetch para adicionar token de autenticação
@@ -3838,14 +4107,19 @@ const fallbackValoresPadrao = {
           const userInfo = document.getElementById('header-user-info');
           const usernameDisplay = document.getElementById('header-username-display');
           if (userInfo && usernameDisplay) {
-            usernameDisplay.textContent = `👤 Olá, ${result.data.user.nome}`;
+            usernameDisplay.innerHTML = `${getIconSvg('user', 15)} <span>Olá, ${result.data.user.nome}</span>`;
             userInfo.style.display = 'flex';
           }
 
-          // Mostrar ou esconder menu de Administração
+          // Mostrar ou esconder menus exclusivos de Administração
+          const isAdmin = result.data.user.papelId === 1;
           const btnAdmin = document.getElementById('btn-admin-menu');
           if (btnAdmin) {
-            btnAdmin.style.display = (result.data.user.papelId === 1) ? 'flex' : 'none';
+            btnAdmin.style.display = isAdmin ? 'flex' : 'none';
+          }
+          const btnLixeira = document.getElementById('btn-lixeira-menu');
+          if (btnLixeira) {
+            btnLixeira.style.display = isAdmin ? 'flex' : 'none';
           }
 
           await carregarValoresPadrao();
@@ -3962,6 +4236,12 @@ const fallbackValoresPadrao = {
         userInfo.style.display = 'none';
       }
 
+      const btnLixeira = document.getElementById('btn-lixeira-menu');
+      if (btnLixeira) btnLixeira.style.display = 'none';
+      const btnAdmin = document.getElementById('btn-admin-menu');
+      if (btnAdmin) btnAdmin.style.display = 'none';
+      switchMainMenu('cadastro');
+
       document.getElementById('login-wrapper').classList.remove('hidden');
       switchAuthView('login');
       document.getElementById('login-senha').value = '';
@@ -3987,14 +4267,19 @@ const fallbackValoresPadrao = {
           const userInfo = document.getElementById('header-user-info');
           const usernameDisplay = document.getElementById('header-username-display');
           if (userInfo && usernameDisplay) {
-            usernameDisplay.textContent = `👤 Olá, ${user.nome}`;
+            usernameDisplay.innerHTML = `${getIconSvg('user', 15)} <span>Olá, ${user.nome}</span>`;
             userInfo.style.display = 'flex';
           }
 
-          // Mostrar ou esconder menu de Administração
+          // Mostrar ou esconder menus exclusivos de Administração
+          const isAdmin = user.papelId === 1;
           const btnAdmin = document.getElementById('btn-admin-menu');
           if (btnAdmin) {
-            btnAdmin.style.display = (user.papelId === 1) ? 'flex' : 'none';
+            btnAdmin.style.display = isAdmin ? 'flex' : 'none';
+          }
+          const btnLixeira = document.getElementById('btn-lixeira-menu');
+          if (btnLixeira) {
+            btnLixeira.style.display = isAdmin ? 'flex' : 'none';
           }
 
           document.getElementById('login-wrapper').classList.add('hidden');
@@ -4181,7 +4466,7 @@ const fallbackValoresPadrao = {
     function copiarCurlMaritimo() {
       const previewArea = document.getElementById('jsonPreviewArea');
       navigator.clipboard.writeText(previewArea.textContent).then(() => {
-        alert('✅ Comando cURL copiado para a área de transferência!');
+        alert('Comando cURL copiado para a área de transferência!');
       }).catch(err => {
         console.error('Erro ao copiar cURL:', err);
       });
@@ -4190,7 +4475,7 @@ const fallbackValoresPadrao = {
     function copiarCurlAereo() {
       const previewArea = document.getElementById('jsonPreviewAreaAereo');
       navigator.clipboard.writeText(previewArea.textContent).then(() => {
-        alert('✅ Comando cURL copiado para a área de transferência!');
+        alert('Comando cURL copiado para a área de transferência!');
       }).catch(err => {
         console.error('Erro ao copiar cURL:', err);
       });
@@ -4390,7 +4675,7 @@ const fallbackValoresPadrao = {
         const result = await response.json();
         if (response.ok && result.success) {
           msg.className = 'message success';
-          msg.innerHTML = `<strong>✅ Sucesso!</strong> Dados enviados.<br><pre>${JSON.stringify(payload, null, 2)}</pre>`;
+          msg.innerHTML = `<strong>Sucesso!</strong> Dados enviados.<br><pre>${JSON.stringify(payload, null, 2)}</pre>`;
           
           // Limpar estado de edição
           window.activeEditingProcessId = null;
@@ -4403,7 +4688,7 @@ const fallbackValoresPadrao = {
           const errMsg = (result.errors && result.errors.length > 0) 
             ? result.errors.join('<br>') 
             : (result.message || 'Erro desconhecido');
-          msg.innerHTML = `<strong>❌ Erro na API:</strong><br>${errMsg}`;
+          msg.innerHTML = `<strong>Erro na API:</strong><br>${errMsg}`;
         }
       } catch (error) {
         msg.className = 'message success'; // Forçando visualização do JSON montado caso rotas mockadas falhem localmente
@@ -4469,32 +4754,197 @@ const fallbackValoresPadrao = {
         return;
       }
 
+      const podeExcluir = isUserAdmin();
+
       processos.forEach(p => {
-        const modalEmoji = p.tipo === 'maritimo' ? '🚢 Marítimo' : '✈️ Aéreo';
+        const modalIcon = p.tipo === 'maritimo'
+          ? `${getIconSvg('ship', 15)} Marítimo`
+          : `${getIconSvg('plane', 15)} Aéreo`;
         const badgeClass = p.status === 'sucesso' ? 'success' : (p.status === 'registro_manual' ? 'success' : 'error');
         const badgeText = p.status === 'sucesso' ? 'Sucesso' : (p.status === 'registro_manual' ? 'Manual' : 'Erro');
         
-        // Formatar data
-        const dataStr = formatarDataLocal(p.dataHoraEnvio);
+        const dataHtml = formatarDataCelulaHtml(p.dataHoraEnvio);
+
+        const anexosCount = p.anexos?.length || 0;
+        const followCount = p.followUps?.length || 0;
+        const despCount = p.despesas?.length || 0;
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${dataStr}</td>
-          <td><span style="font-size: 13px; font-weight: 500;">${modalEmoji}</span></td>
-          <td style="font-weight: 600; color: #334155;">${p.referenciaCliente}</td>
-          <td>${p.numeroProcesso}</td>
-          <td><span class="badge ${badgeClass}">${badgeText}</span></td>
-          <td style="text-align: center;">
+          <td>${dataHtml}</td>
+          <td class="cell-nowrap"><span style="font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px;">${modalIcon}</span></td>
+          <td class="cell-truncate-ref" style="font-weight: 600; color: #1e293b;" title="${p.referenciaCliente}">${p.referenciaCliente}</td>
+          <td class="cell-truncate-proc" style="color: #475569;" title="${p.numeroProcesso}">${p.numeroProcesso}</td>
+          <td class="cell-nowrap"><span class="badge ${badgeClass}">${badgeText}</span></td>
+          <td style="text-align: right;">
             <div class="btn-action-group">
-              <button type="button" class="btn-action-update" onclick="atualizarProcessoPainel('${p.id}')">🔄 Atualizar</button>
-              <button type="button" class="btn-action-attach" onclick="abrirModalAnexos('${p.id}')">📁 Anexos (${p.anexos?.length || 0})</button>
-              <button type="button" class="btn-action-follow" onclick="abrirModalFollowUp('${p.id}')">💬 Follow Up (${p.followUps?.length || 0})</button>
-              <button type="button" class="btn-action-expenses" onclick="abrirModalDespesas('${p.id}')">💰 Despesas (${p.despesas?.length || 0})</button>
+              <button type="button" class="btn-action-update" data-tooltip="Atualizar processo" aria-label="Atualizar processo" onclick="atualizarProcessoPainel('${p.id}')">${getIconSvg('refresh', 15)}</button>
+              <button type="button" class="btn-action-attach" data-tooltip="Anexos (${anexosCount})" aria-label="Anexos (${anexosCount})" onclick="abrirModalAnexos('${p.id}')">${getIconSvg('folder', 15)}${anexosCount > 0 ? `<span class="action-badge-count">${anexosCount}</span>` : ''}</button>
+              <button type="button" class="btn-action-follow" data-tooltip="Follow Up (${followCount})" aria-label="Follow Up (${followCount})" onclick="abrirModalFollowUp('${p.id}')">${getIconSvg('message', 15)}${followCount > 0 ? `<span class="action-badge-count">${followCount}</span>` : ''}</button>
+              <button type="button" class="btn-action-expenses" data-tooltip="Despesas (${despCount})" aria-label="Despesas (${despCount})" onclick="abrirModalDespesas('${p.id}')">${getIconSvg('dollar', 15)}${despCount > 0 ? `<span class="action-badge-count">${despCount}</span>` : ''}</button>
+              ${podeExcluir ? `<button type="button" class="btn-action-delete" data-tooltip="Excluir processo" aria-label="Excluir processo" onclick="abrirModalExcluirProcesso('${p.id}')">${getIconSvg('trash', 15)}</button>` : ''}
             </div>
           </td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function abrirModalExcluirProcesso(id) {
+      const item = cachePainelProcessos.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('excluir-processo-id').value = item.id;
+      document.getElementById('excluir-processo-ref').textContent = item.referenciaCliente || '-';
+      document.getElementById('excluir-processo-num').textContent = item.numeroProcesso || '-';
+      document.getElementById('excluir-processo-tipo').textContent = item.tipo === 'maritimo' ? 'Marítimo' : 'Aéreo';
+      document.getElementById('excluir-justificativa').value = '';
+      document.getElementById('excluir-processo-erro').style.display = 'none';
+      document.getElementById('excluir-processo-erro').textContent = '';
+
+      document.getElementById('modalExcluirProcesso').classList.add('active');
+    }
+
+    function fecharModalExcluirProcesso() {
+      document.getElementById('modalExcluirProcesso').classList.remove('active');
+    }
+
+    async function confirmarExclusaoProcesso(event) {
+      event.preventDefault();
+      const id = document.getElementById('excluir-processo-id').value;
+      const justificativa = document.getElementById('excluir-justificativa').value.trim();
+      const erroDiv = document.getElementById('excluir-processo-erro');
+      const btn = document.getElementById('btn-confirmar-exclusao');
+
+      erroDiv.style.display = 'none';
+      if (!justificativa) {
+        erroDiv.textContent = 'Por favor, informe a justificativa para excluir o processo.';
+        erroDiv.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Excluindo...';
+
+      try {
+        const res = await fetch(`/api/processos/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ justificativa })
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          fecharModalExcluirProcesso();
+          await carregarPainelProcessos();
+        } else {
+          erroDiv.textContent = result.errors?.join(', ') || 'Não foi possível excluir o processo.';
+          erroDiv.style.display = 'block';
+        }
+      } catch (err) {
+        console.error(err);
+        erroDiv.textContent = 'Erro de conexão com o servidor.';
+        erroDiv.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `${getIconSvg('trash', 15)} Confirmar Exclusão`;
+      }
+    }
+
+    let cacheLixeiraProcessos = [];
+
+    async function carregarLixeiraProcessos() {
+      const tbody = document.getElementById('lixeira-processos-body');
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px;"><div class="spinner" style="width: 20px; height: 20px;"></div> Carregando lixeira...</td></tr>';
+
+      try {
+        const res = await fetch('/api/processos/lixeira');
+        const result = await res.json();
+        if (res.ok && result.success) {
+          cacheLixeiraProcessos = result.data || [];
+          filtrarLixeiraProcessos();
+        } else {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 30px;">${result.errors?.join(', ') || 'Erro ao carregar lixeira.'}</td></tr>`;
+        }
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 30px;">Erro de conexão com o servidor.</td></tr>';
+      }
+    }
+
+    function filtrarLixeiraProcessos() {
+      const busca = (document.getElementById('filtro-lixeira-busca')?.value || '').toLowerCase();
+      const tipo = document.getElementById('filtro-lixeira-tipo')?.value || 'todos';
+
+      let filtrados = cacheLixeiraProcessos;
+
+      if (tipo !== 'todos') {
+        filtrados = filtrados.filter(p => p.tipo === tipo);
+      }
+
+      if (busca) {
+        filtrados = filtrados.filter(p =>
+          (p.referenciaCliente || '').toLowerCase().includes(busca) ||
+          (p.numeroProcesso || '').toLowerCase().includes(busca) ||
+          (p.motivoExclusao || '').toLowerCase().includes(busca) ||
+          (p.excluidoPor || '').toLowerCase().includes(busca)
+        );
+      }
+
+      renderTabelaLixeira(filtrados);
+    }
+
+    function renderTabelaLixeira(processos) {
+      const tbody = document.getElementById('lixeira-processos-body');
+      tbody.innerHTML = '';
+
+      if (!processos || processos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #90a4ae; padding: 30px;">Nenhum processo excluído encontrado na lixeira.</td></tr>';
+        return;
+      }
+
+      processos.forEach(p => {
+        const modalIcon = p.tipo === 'maritimo'
+          ? `${getIconSvg('ship', 15)} Marítimo`
+          : `${getIconSvg('plane', 15)} Aéreo`;
+        const dataExclusaoHtml = p.excluidoEm ? formatarDataCelulaHtml(p.excluidoEm) : '-';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${dataExclusaoHtml}</td>
+          <td class="cell-nowrap"><span style="font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">${modalIcon}</span></td>
+          <td class="cell-truncate-ref" style="font-weight: 600; color: #1e293b;" title="${p.referenciaCliente || '-'}">${p.referenciaCliente || '-'}</td>
+          <td class="cell-truncate-proc" style="color: #475569;" title="${p.numeroProcesso || '-'}">${p.numeroProcesso || '-'}</td>
+          <td class="cell-nowrap" style="font-weight: 500; color: #475569;">${p.excluidoPor || '-'}</td>
+          <td style="max-width: 340px; color: #7f1d1d; background: #fef2f2; border-radius: 6px; padding: 8px 12px; font-size: 13px; white-space: pre-wrap;">${p.motivoExclusao || '-'}</td>
+          <td style="text-align: right;">
+            <button type="button" class="btn-action-expenses" data-tooltip="Restaurar processo" aria-label="Restaurar processo" onclick="restaurarProcessoLixeira('${p.id}', '${(p.referenciaCliente || '').replace(/'/g, "\\'")}')">
+              ${getIconSvg('rotate-ccw', 15)}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function restaurarProcessoLixeira(id, referencia) {
+      if (!confirm(`Deseja restaurar o processo "${referencia || id}" de volta para o Painel de Gestão?`)) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/processos/${encodeURIComponent(id)}/restaurar`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          await carregarLixeiraProcessos();
+        } else {
+          alert(result.errors?.join(', ') || 'Não foi possível restaurar o processo.');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Erro de conexão com o servidor.');
+      }
     }
 
     async function cadastrarProcessoManual(event) {
@@ -4511,12 +4961,12 @@ const fallbackValoresPadrao = {
         });
         const result = await response.json();
         if (response.ok && result.success) {
-          alert('✅ Processo manual registrado com sucesso!');
+          alert('Processo manual registrado com sucesso!');
           document.getElementById('manual-referencia').value = '';
           document.getElementById('manual-processo').value = '';
           carregarPainelProcessos();
         } else {
-          alert('❌ Erro: ' + (result.errors?.join(', ') || result.message));
+          alert('Erro: ' + (result.errors?.join(', ') || result.message));
         }
       } catch (err) {
         console.error(err);
@@ -4585,7 +5035,7 @@ const fallbackValoresPadrao = {
       // Validar tamanho do arquivo (máximo 15MB)
       const maxSizeBytes = 15 * 1024 * 1024;
       if (file.size > maxSizeBytes) {
-        alert(`❌ O arquivo "${file.name}" excede o tamanho máximo permitido de 15 MB.\nPor favor, escolha um arquivo menor.`);
+        alert(`O arquivo "${file.name}" excede o tamanho máximo permitido de 15 MB.\nPor favor, escolha um arquivo menor.`);
         fileInput.value = '';
         return;
       }
@@ -4613,27 +5063,27 @@ const fallbackValoresPadrao = {
 
           const result = await response.json();
           if (response.ok && result.success) {
-            alert('✅ Anexo enviado com sucesso para a Dati!');
+            alert('Anexo enviado com sucesso para a Dati!');
             fileInput.value = '';
             // Atualizar
             await carregarPainelProcessos(false);
             carregarListaAnexos(idProcesso, referenciaCliente);
           } else {
-            alert('❌ Erro ao enviar anexo: ' + (result.errors?.join('\n') || result.message || 'Erro desconhecido'));
+            alert('Erro ao enviar anexo: ' + (result.errors?.join('\n') || result.message || 'Erro desconhecido'));
           }
         } catch (err) {
           console.error(err);
-          alert('❌ Erro ao conectar com o servidor.');
+          alert('Erro ao conectar com o servidor.');
         } finally {
           btnSubmit.disabled = false;
-          btnSubmit.textContent = '📤 Enviar';
+          btnSubmit.textContent = 'Enviar';
         }
       };
 
       reader.onerror = function() {
         alert('Erro ao ler arquivo.');
         btnSubmit.disabled = false;
-        btnSubmit.textContent = '📤 Enviar';
+        btnSubmit.textContent = 'Enviar';
       };
 
       reader.readAsDataURL(file);
@@ -4648,11 +5098,11 @@ const fallbackValoresPadrao = {
         });
         const result = await response.json();
         if (response.ok && result.success) {
-          alert('✅ Anexo deletado com sucesso!');
+          alert('Anexo deletado com sucesso!');
           await carregarPainelProcessos(false);
           carregarListaAnexos(idProcesso, referenciaCliente);
         } else {
-          alert('❌ Erro ao deletar anexo: ' + (result.errors?.join('\n') || result.message));
+          alert('Erro ao deletar anexo: ' + (result.errors?.join('\n') || result.message));
         }
       } catch (err) {
         console.error(err);
@@ -4699,7 +5149,7 @@ const fallbackValoresPadrao = {
         card.style.padding = '12px';
         card.innerHTML = `
           <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-bottom: 6px;">
-            <span>🕒 ${formatarDataLocal(f.data)}</span>
+            <span>${getIconSvg('clock', 13)} ${formatarDataLocal(f.data)}</span>
             <span style="color: #8b5cf6; font-weight: 600;">Por: ${f.usuario || 'Sistema'}</span>
           </div>
           <div style="font-size: 13px; color: #334155; white-space: pre-wrap; font-weight: 500;">${f.descricao}</div>
@@ -4726,19 +5176,19 @@ const fallbackValoresPadrao = {
         });
         const result = await response.json();
         if (response.ok && result.success) {
-          alert('✅ Follow Up registrado com sucesso!');
+          alert('Follow Up registrado com sucesso!');
           document.getElementById('follow-descricao').value = '';
           await carregarPainelProcessos(false);
           carregarListaFollowUps(idProcesso);
         } else {
-          alert('❌ Erro ao registrar Follow Up: ' + (result.errors?.join('\n') || result.message));
+          alert('Erro ao registrar Follow Up: ' + (result.errors?.join('\n') || result.message));
         }
       } catch (err) {
         console.error(err);
         alert('Erro ao registrar.');
       } finally {
         btnSubmit.disabled = false;
-        btnSubmit.textContent = '💾 Registrar';
+        btnSubmit.textContent = 'Registrar';
       }
     }
 
@@ -4815,7 +5265,7 @@ const fallbackValoresPadrao = {
         
         const valorColor = desp.datiIntegrado === false ? '#b91c1c' : '#047857';
         const categoriaDisplay = desp.datiIntegrado === false 
-          ? `${desp.categoriaNome} <span style="cursor: help; font-size: 14px;" title="Falha de integração com a Dati: ${desp.datiErro || 'Erro desconhecido'}">⚠️</span>` 
+          ? `${desp.categoriaNome} <span style="cursor: help; color: #d97706; display: inline-flex; align-items: center; vertical-align: middle;" title="Falha de integração com a Dati: ${desp.datiErro || 'Erro desconhecido'}">${getIconSvg('alert', 14)}</span>` 
           : desp.categoriaNome;
           
         tr.innerHTML = `
@@ -4843,7 +5293,7 @@ const fallbackValoresPadrao = {
       const valor = parseFloat(valorLimpo);
       
       if (isNaN(valor) || valor <= 0) {
-        alert('❌ Por favor, digite um valor de despesa válido.');
+        alert('Por favor, digite um valor de despesa válido.');
         return;
       }
       
@@ -4869,22 +5319,22 @@ const fallbackValoresPadrao = {
         const result = await response.json();
         if (response.ok && result.success) {
           if (result.warnings && result.warnings.length > 0) {
-            alert('⚠️ Despesa salva localmente, mas a integração com a Dati falhou:\n' + result.warnings.join('\n'));
+            alert('Despesa salva localmente, mas a integração com a Dati falhou:\n' + result.warnings.join('\n'));
           } else {
-            alert('✅ Despesa cadastrada com sucesso e integrada com a Dati!');
+            alert('Despesa cadastrada com sucesso e integrada com a Dati!');
           }
           document.getElementById('despesa-valor').value = '';
           await carregarPainelProcessos(false);
           carregarListaDespesas(idProcesso);
         } else {
-          alert('❌ Erro ao cadastrar despesa: ' + (result.errors?.join('\n') || result.message));
+          alert('Erro ao cadastrar despesa: ' + (result.errors?.join('\n') || result.message));
         }
       } catch (err) {
         console.error(err);
         alert('Erro ao cadastrar despesa.');
       } finally {
         btnSubmit.disabled = false;
-        btnSubmit.textContent = '💰 Cadastrar';
+        btnSubmit.textContent = 'Cadastrar';
       }
     }
 
@@ -5162,7 +5612,7 @@ const fallbackValoresPadrao = {
         const file = this.files[0];
         const maxSizeBytes = 15 * 1024 * 1024;
         if (file.size > maxSizeBytes) {
-          alert(`❌ O arquivo "${file.name}" excede o tamanho máximo permitido de 15 MB.\nPor favor, escolha um arquivo menor.`);
+          alert(`O arquivo "${file.name}" excede o tamanho máximo permitido de 15 MB.\nPor favor, escolha um arquivo menor.`);
           this.value = ''; // Limpa a seleção
         }
       }
@@ -5174,7 +5624,9 @@ const fallbackValoresPadrao = {
       const titulo = document.getElementById('modalTitulo');
       const lista = document.getElementById('destinosList');
       const endpoint = tipo === 'maritimo' ? '/api/seaports' : '/api/airports';
-      titulo.textContent = tipo === 'maritimo' ? '🚢 Portos Disponíveis' : '✈️ Aeroportos Disponíveis';
+      titulo.innerHTML = tipo === 'maritimo'
+        ? `${getIconSvg('ship', 18)} Portos Disponíveis`
+        : `${getIconSvg('plane', 18)} Aeroportos Disponíveis`;
       lista.innerHTML = '<div class="modal-loading"><div class="spinner"></div><p>Carregando...</p></div>';
       modal.classList.add('active');
       try {
@@ -5193,7 +5645,7 @@ const fallbackValoresPadrao = {
       } catch (error) { lista.innerHTML = `<p style="text-align: center; color: #f44336;">Erro ao carregar</p>`; }
     }
     function fecharDestinos() { document.getElementById('modalDestinos').classList.remove('active'); }
-    function copiarParaClipboard(texto) { navigator.clipboard.writeText(texto).then(() => alert('✅ Copiado: ' + texto)); }
+    function copiarParaClipboard(texto) { navigator.clipboard.writeText(texto).then(() => alert('Copiado: ' + texto)); }
     document.getElementById('modalDestinos').addEventListener('click', (e) => { if (e.target.id === 'modalDestinos') fecharDestinos(); });
 
     // Navegação do Menu Principal
@@ -5203,23 +5655,27 @@ const fallbackValoresPadrao = {
       const btnCadastro = document.getElementById('btn-cadastro-menu');
       const btnHistorico = document.getElementById('btn-historico-menu');
       const btnProcessos = document.getElementById('btn-processos-menu');
+      const btnLixeira = document.getElementById('btn-lixeira-menu');
       const btnAdmin = document.getElementById('btn-admin-menu');
       
       const containerCadastro = document.getElementById('cadastro-container');
       const containerHistorico = document.getElementById('historico-container');
       const containerProcessos = document.getElementById('processos-container');
+      const containerLixeira = document.getElementById('lixeira-container');
       const containerAdmin = document.getElementById('admin-container');
 
       // Reset classes
       btnCadastro.classList.remove('active');
       btnHistorico.classList.remove('active');
       btnProcessos.classList.remove('active');
+      if (btnLixeira) btnLixeira.classList.remove('active');
       if (btnAdmin) btnAdmin.classList.remove('active');
 
       // Hide all
       containerCadastro.style.display = 'none';
       containerHistorico.style.display = 'none';
       containerProcessos.style.display = 'none';
+      if (containerLixeira) containerLixeira.style.display = 'none';
       if (containerAdmin) containerAdmin.style.display = 'none';
 
       if (menu === 'cadastro') {
@@ -5263,7 +5719,15 @@ const fallbackValoresPadrao = {
         btnProcessos.classList.add('active');
         containerProcessos.style.display = 'block';
         carregarPainelProcessos();
+      } else if (menu === 'lixeira') {
+        if (!isUserAdmin()) return switchMainMenu('cadastro');
+        if (btnLixeira) btnLixeira.classList.add('active');
+        if (containerLixeira) {
+          containerLixeira.style.display = 'block';
+          carregarLixeiraProcessos();
+        }
       } else if (menu === 'admin') {
+        if (!isUserAdmin()) return switchMainMenu('cadastro');
         if (btnAdmin) btnAdmin.classList.add('active');
         if (containerAdmin) {
           containerAdmin.style.display = 'block';
@@ -5378,17 +5842,17 @@ const fallbackValoresPadrao = {
 
         const isProcessoOp = operacao === 'Novo Envio' || operacao === 'Atualização' || operacao === 'Registro Manual';
         const botaoVisualizar = isProcessoOp 
-          ? `<button type="button" class="btn-view-history" onclick="visualizarDetalhesItem('${reg.id}')">👁️ Visualizar</button>` 
+          ? `<button type="button" class="btn-view-history" onclick="visualizarDetalhesItem('${reg.id}')">${getIconSvg('eye', 14)} Visualizar</button>` 
           : '-';
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${formatarDataLocal(reg.dataHoraEnvio)}</td>
-          <td style="font-weight: 600; color: #5c6bc0;">${operacao}</td>
-          <td style="font-weight: 600;">${processo}</td>
-          <td>${referencia}</td>
-          <td><span class="badge ${badgeClass}">${badgeText}</span></td>
-          <td style="font-weight: 500; color: #64748b;">${usuario}</td>
+          <td>${formatarDataCelulaHtml(reg.dataHoraEnvio)}</td>
+          <td class="cell-nowrap" style="font-weight: 600; color: #2d665b;">${operacao}</td>
+          <td class="cell-nowrap" style="font-weight: 600;">${processo}</td>
+          <td class="cell-nowrap">${referencia}</td>
+          <td class="cell-nowrap"><span class="badge ${badgeClass}">${badgeText}</span></td>
+          <td class="cell-nowrap" style="font-weight: 500; color: #64748b;">${usuario}</td>
           <td style="text-align: center;">
             ${botaoVisualizar}
           </td>
@@ -5441,7 +5905,7 @@ const fallbackValoresPadrao = {
             const valFormt = parseFloat(payload.valor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
             detalhesText = `Despesa cadastrada:\nValor: ${payload.moeda || ''} ${valFormt}\nCategoria: ${payload.categoriaNome || `Categoria ID ${payload.categoriaId}`}`;
             if (payload.datiErro) {
-              detalhesText += `\n\n⚠️ Falha na Integração Dati:\n"${payload.datiErro}"`;
+              detalhesText += `\n\nFalha na Integração Dati:\n"${payload.datiErro}"`;
             }
           } else {
             detalhesText = JSON.stringify(payload, null, 2);
@@ -5803,7 +6267,7 @@ const fallbackValoresPadrao = {
       
       if (user) {
         // Modo Edição
-        titulo.textContent = '👤 Editar Usuário';
+        titulo.innerHTML = `${getIconSvg('user', 18)} Editar Usuário`;
         document.getElementById('usuario-id').value = user.id;
         document.getElementById('usuario-nome').value = user.nome;
         document.getElementById('usuario-email').value = user.email;
@@ -5815,7 +6279,7 @@ const fallbackValoresPadrao = {
         if (linkContainer) linkContainer.style.display = 'none';
       } else {
         // Modo Novo
-        titulo.textContent = '👤 Novo Usuário';
+        titulo.innerHTML = `${getIconSvg('user', 18)} Novo Usuário`;
         document.getElementById('usuario-id').value = '';
         document.getElementById('usuario-senha').placeholder = 'Senha (6 a 15 caracteres)';
         document.getElementById('usuario-senha').required = true;
@@ -5937,13 +6401,13 @@ const fallbackValoresPadrao = {
         });
         const result = await res.json();
         if (result.success) {
-          alert(`✅ A senha de "${nome}" foi resetada! Um e-mail com o código de redefinição foi enviado para ele.`);
+          alert(`A senha de "${nome}" foi resetada! Um e-mail com o código de redefinição foi enviado para ele.`);
           carregarUsuariosAdmin();
         } else {
-          alert(`❌ Erro ao resetar: ${result.errors[0]}`);
+          alert(`Erro ao resetar: ${result.errors[0]}`);
         }
       } catch (err) {
-        alert('❌ Erro de conexão com o servidor.');
+        alert('Erro de conexão com o servidor.');
       }
     }
 
@@ -5952,13 +6416,44 @@ const fallbackValoresPadrao = {
       if (input) {
         if (input.type === 'password') {
           input.type = 'text';
-          icon.textContent = '🙈';
+          icon.innerHTML = getIconSvg('eye-off', 16);
         } else {
           input.type = 'password';
-          icon.textContent = '👁️';
+          icon.innerHTML = getIconSvg('eye', 16);
         }
       }
     }
+
+    // Tooltip flutuante global para botões de ação com ícone
+    (function initActionTooltips() {
+      const tooltip = document.createElement('div');
+      tooltip.id = 'action-tooltip';
+      document.body.appendChild(tooltip);
+
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('[data-tooltip]');
+        if (!target) return;
+        const text = target.getAttribute('data-tooltip');
+        if (!text) return;
+
+        tooltip.textContent = text;
+        const rect = target.getBoundingClientRect();
+        tooltip.style.left = `${rect.left + rect.width / 2}px`;
+        tooltip.style.top = `${rect.top - 34}px`;
+        tooltip.classList.add('visible');
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        const target = e.target.closest('[data-tooltip]');
+        if (target) {
+          tooltip.classList.remove('visible');
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        tooltip.classList.remove('visible');
+      }, true);
+    })();
   </script>
 </body>
 </html>

@@ -69,7 +69,7 @@ function envelope(success, data = {}, errors = [], warnings = []) {
 async function verificarReferenciaExistente(refCliente) {
   try {
     const res = await db.query(
-      'SELECT 1 FROM processos WHERE TRIM(referencia_cliente) = $1 AND status IN ($2, $3) LIMIT 1',
+      'SELECT 1 FROM processos WHERE TRIM(referencia_cliente) = $1 AND status IN ($2, $3) AND COALESCE(excluido, false) = false LIMIT 1',
       [refCliente.trim(), 'sucesso', 'registro_manual']
     );
     return res.rowCount > 0;
@@ -136,7 +136,11 @@ async function salvarHistorico(tipo, payload, status, updateId = null, operacao 
            data_hora_envio = EXCLUDED.data_hora_envio,
            operacao = EXCLUDED.operacao,
            usuario = EXCLUDED.usuario,
-           payload = EXCLUDED.payload`,
+           payload = EXCLUDED.payload,
+           excluido = FALSE,
+           excluido_em = NULL,
+           excluido_por = NULL,
+           motivo_exclusao = NULL`,
         [
           processId, 
           tipo, 
@@ -346,6 +350,7 @@ app.get('/api/processos/unificados', async (req, res) => {
           )) FROM despesas d WHERE d.processo_id = p.id
         ), '[]'::json) as "despesasList"
       FROM processos p
+      WHERE COALESCE(p.excluido, false) = false
       ORDER BY p.data_hora_envio DESC
     `;
     
@@ -370,6 +375,156 @@ app.get('/api/processos/unificados', async (req, res) => {
   } catch (error) {
     logger.error('Erro ao buscar processos unificados do banco', { error: error.message });
     return res.status(500).json(envelope(false, {}, [error.message]));
+  }
+});
+
+// 1b. Listar processos excluídos (Lixeira - Apenas Admin)
+app.get('/api/processos/lixeira', adminMiddleware, async (req, res) => {
+  try {
+    const query = `
+      SELECT 
+        p.id,
+        p.tipo,
+        TO_CHAR(p.data_hora_envio, 'YYYY-MM-DD HH24:MI:SS') as "dataHoraEnvio",
+        p.status,
+        p.operacao,
+        p.usuario,
+        p.numero_processo as "numeroProcesso",
+        p.referencia_cliente as "referenciaCliente",
+        TO_CHAR(p.excluido_em, 'YYYY-MM-DD HH24:MI:SS') as "excluidoEm",
+        p.excluido_por as "excluidoPor",
+        p.motivo_exclusao as "motivoExclusao"
+      FROM processos p
+      WHERE COALESCE(p.excluido, false) = true
+      ORDER BY p.excluido_em DESC NULLS LAST, p.data_hora_envio DESC
+    `;
+
+    const dbRes = await db.query(query);
+    return res.json(envelope(true, dbRes.rows, [], []));
+  } catch (error) {
+    logger.error('Erro ao buscar processos na lixeira', { error: error.message });
+    return res.status(500).json(envelope(false, {}, ['Erro ao carregar processos excluídos.']));
+  }
+});
+
+// 1c. Excluir processo logicamente com justificativa (Apenas Admin)
+app.delete('/api/processos/:id', adminMiddleware, async (req, res) => {
+  const { id } = req.params;
+  const { justificativa } = req.body || {};
+
+  if (!justificativa || !String(justificativa).trim()) {
+    return res.status(400).json(envelope(false, {}, ['A justificativa é obrigatória para excluir um processo.']));
+  }
+
+  const motivoLimpo = String(justificativa).trim();
+  const usuarioNome = req.user ? req.user.nome : 'Admin';
+
+  try {
+    const procRes = await db.query(
+      'SELECT id, tipo, numero_processo, referencia_cliente, status, excluido FROM processos WHERE id = $1 LIMIT 1',
+      [id]
+    );
+
+    if (procRes.rows.length === 0) {
+      return res.status(404).json(envelope(false, {}, ['Processo não encontrado.']));
+    }
+
+    const proc = procRes.rows[0];
+    if (proc.excluido) {
+      return res.status(400).json(envelope(false, {}, ['Este processo já foi excluído.']));
+    }
+
+    await db.query(
+      `UPDATE processos
+       SET excluido = TRUE,
+           excluido_em = NOW(),
+           excluido_por = $1,
+           motivo_exclusao = $2
+       WHERE id = $3`,
+      [usuarioNome, motivoLimpo, id]
+    );
+
+    await db.query(
+      `INSERT INTO historico_logs (status, operacao, usuario, referencia_cliente, numero_processo, tipo, payload)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        'sucesso',
+        'Exclusão',
+        usuarioNome,
+        proc.referencia_cliente,
+        proc.numero_processo,
+        proc.tipo,
+        {
+          referenciaCliente: proc.referencia_cliente,
+          numeroProcesso: proc.numero_processo,
+          justificativa: motivoLimpo,
+          excluidoPor: usuarioNome
+        }
+      ]
+    );
+
+    logger.info('Processo excluído logicamente', { id, referenciaCliente: proc.referencia_cliente, usuario: usuarioNome });
+    return res.json(envelope(true, { message: 'Processo excluído com sucesso.' }, [], []));
+  } catch (error) {
+    logger.error('Erro ao excluir processo', { error: error.message, id });
+    return res.status(500).json(envelope(false, {}, ['Erro ao excluir o processo.']));
+  }
+});
+
+// 1d. Restaurar processo da lixeira (Apenas Admin)
+app.post('/api/processos/:id/restaurar', adminMiddleware, async (req, res) => {
+  const { id } = req.params;
+  const usuarioNome = req.user ? req.user.nome : 'Admin';
+
+  try {
+    const procRes = await db.query(
+      'SELECT id, tipo, numero_processo, referencia_cliente, status, excluido, motivo_exclusao FROM processos WHERE id = $1 LIMIT 1',
+      [id]
+    );
+
+    if (procRes.rows.length === 0) {
+      return res.status(404).json(envelope(false, {}, ['Processo não encontrado.']));
+    }
+
+    const proc = procRes.rows[0];
+    if (!proc.excluido) {
+      return res.status(400).json(envelope(false, {}, ['Este processo já está ativo no painel.']));
+    }
+
+    await db.query(
+      `UPDATE processos
+       SET excluido = FALSE,
+           excluido_em = NULL,
+           excluido_por = NULL,
+           motivo_exclusao = NULL
+       WHERE id = $1`,
+      [id]
+    );
+
+    await db.query(
+      `INSERT INTO historico_logs (status, operacao, usuario, referencia_cliente, numero_processo, tipo, payload)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        'sucesso',
+        'Restauração',
+        usuarioNome,
+        proc.referencia_cliente,
+        proc.numero_processo,
+        proc.tipo,
+        {
+          referenciaCliente: proc.referencia_cliente,
+          numeroProcesso: proc.numero_processo,
+          restauradoPor: usuarioNome,
+          motivoExclusaoAnterior: proc.motivo_exclusao || null
+        }
+      ]
+    );
+
+    logger.info('Processo restaurado da lixeira', { id, referenciaCliente: proc.referencia_cliente, usuario: usuarioNome });
+    return res.json(envelope(true, { message: 'Processo restaurado com sucesso.' }, [], []));
+  } catch (error) {
+    logger.error('Erro ao restaurar processo', { error: error.message, id });
+    return res.status(500).json(envelope(false, {}, ['Erro ao restaurar o processo.']));
   }
 });
 
